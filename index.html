@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>just me.</title>
+  <meta name="description" content="My words, my work, and the things I’m figuring out along the way.">
+  <link rel="icon" href="assets/star.svg">
+  <link rel="preload" href="assets/stix-two-text-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <a href="#writing" class="skip">Skip to writing</a>
+  <header>
+    <a href="#home" aria-label="Home" class="mark"><img src="assets/star.svg" alt="" width="35" height="35"><em>just me.</em></a>
+    <nav aria-label="Main" id="main-nav">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#writing">Writing</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#connect" class="connect">Connect <svg><use href="#diagonal"/></svg></a>
+    <button class="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </header>
+  <main>
+    <div id="home">
+      <section class="hero">
+        <div class="intro">
+          <div class="eyebrow">Personal journal</div>
+          <h1>Things I <em>write.</em><br>Things I <em>build.</em></h1>
+          <p id="intro"></p>
+          <div class="actions">
+            <a class="pill filled down" href="#writing">Read my writing <svg><use href="#arrow"/></svg></a>
+            <a class="pill" href="#work">View work <svg><use href="#diagonal"/></svg></a>
+          </div>
+        </div>
+        <button id="sculpture" aria-label="Change the shape of the particles" title="Change shape"><canvas aria-hidden="true"></canvas></button>
+        <div class="art-controls">
+          <button id="motion" aria-label="Pause motion" title="Pause motion">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button id="nextShape" aria-label="Change shape" title="Change shape">
+            <svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3q2.4 0 4-3m4-6q1.8-3 4-3h3m-4-4 4 4-4 4"/></svg>
+          </button>
+        </div>
+        <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+      </section>
+      <section class="container block" id="writing">
+        <div class="heading">
+          <h2>Latest <em>writing</em></h2>
+          <a class="more" href="#archive">View all <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div id="latest"></div>
+      </section>
+      <section class="container block" id="work">
+        <div class="heading">
+          <h2>My <em>work</em></h2>
+          <a class="more" id="github" hidden>GitHub <svg><use href="#diagonal"/></svg></a>
+        </div>
+        <div id="projects"></div>
+      </section>
+      <section class="container block" id="about">
+        <h2>About <em>me</em></h2>
+        <div class="about-content">
+          <div id="bio"></div>
+          <div id="milestones"><h3>Achievements</h3><div></div></div>
+        </div>
+      </section>
+    </div>
+    <section class="container inner" id="archive" hidden>
+      <a href="#writing" class="more back"><svg><use href="#arrow"/></svg> Home</a>
+      <h1>All <em>writing</em></h1>
+      <div class="filters" aria-label="Filter writing"></div>
+      <div id="posts"></div>
+    </section>
+    <article class="container inner" id="reader" hidden></article>
+  </main>
+  <footer>
+    <div class="container">
+      <a href="#connect" class="invitation">Let’s <em>connect.</em> <svg><use href="#diagonal"/></svg></a>
+      <div class="footer-bottom"><div class="socials"></div><a class="more top" href="#home">Back to top <svg><use href="#arrow"/></svg></a></div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="contact-title">
+    <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <h2 id="contact-title">Get in <em>touch.</em></h2>
+    <div class="socials"></div>
+    <form name="message" method="post" data-netlify="true" netlify-honeypot="extra">
+      <input type="hidden" name="form-name" value="message">
+      <input type="text" name="extra" tabindex="-1" hidden>
+      <label>Your email<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+      <label>Message<textarea name="message" placeholder="What’s on your mind?" rows="4" required maxlength="4000"></textarea></label>
+      <button class="solid" type="submit">Send message <svg><use href="#arrow"/></svg></button>
+      <p role="status"></p>
+    </form>
+  </dialog>
+  <noscript>This journal needs JavaScript to show its entries.</noscript>
+</body>
+</html>
