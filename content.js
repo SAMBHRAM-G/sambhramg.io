@@ -6,7 +6,17 @@ window.journal = {
   "instagram": "",
   "text": "",
   "links": [],
-  "posts": [],
+  "posts": [
+  {
+    "id": "where-id-start-with-cybersecurity",
+    "title": "Where I’d start with a cybersecurity startup",
+    "type": "Project note",
+    "date": "2027-01-02T00:00:00Z",
+    "image": "journal",
+    "url": "",
+    "body": "I’ve been thinking about starting a cybersecurity company. The question I keep coming back to is pretty simple. If a small team lost access to its main account tomorrow, would anyone know what to do first?\n\nI’d like to sit down with a few teams and ask them to walk me through that moment. Who has the recovery details? Who calls the person who runs the website? Where does everyone look for the instructions if the instructions are in the account they just lost?\n\nThat’s where I’d start. If the same problem comes up in those conversations, I’ll have something concrete to build around."
+  }
+],
   "work": [
     {
       "id": "neurasync",
