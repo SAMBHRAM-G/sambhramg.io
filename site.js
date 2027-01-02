@@ -35,14 +35,15 @@ $("#milestones div").innerHTML = journal.achievements.map(item =>
 let posts = [], filter = "All", schedule;
 function row(item, project=false) {
   const path = project ? "#project/" : "#post/";
+  const target = project && item.category && !window.editorPreview ? "projects/"+slug(item)+"/index.html" : path+slug(item);
   const preview = item.body.trim().split(/\n+/).join(" ");
   const excerpt = preview.length>165 ? preview.slice(0,165).replace(/\s+\S*$/,"")+"…" : preview;
-  return '<a class="row'+(project?' project':'')+'" href="'+path+slug(item)+'">'+
+  return '<a class="row'+(project?' project':'')+'" href="'+target+'">'+
     '<div class="type">'+(project?text(item.status):'<time datetime="'+text(item.date)+'">'+days.format(new Date(item.date))+'</time> &nbsp; / &nbsp; '+text(item.type))+'</div>'+
-    '<h3>'+text(item.title)+'</h3><p>'+text(excerpt)+'</p>'+
+    '<h3>'+text(item.title)+'</h3><p>'+text(project && item.headline ? item.headline : excerpt)+'</p>'+
     '<span class="more">'+(project?'View project':'Read')+icon("arrow")+'</span></a>';
 }
-$("#projects").innerHTML = journal.work.map(item => row(item,true)).join("");
+$("#projects").innerHTML = journal.work.filter(item=>item.featured).map(item => row(item,true)).join("");
 if (!journal.work.length) $("#projects").textContent="More work to come.";
 function renderList(){
   $("#posts").innerHTML = posts.filter(item => filter==="All" || item.type === filter).map(item => row(item)).join("");
